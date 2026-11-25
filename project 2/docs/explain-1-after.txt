@@ -1,0 +1,13 @@
+                                                                  QUERY PLAN                                                                   
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=0.42..10.09 rows=20 width=63) (actual time=0.039..0.041 rows=20 loops=1)
+   Buffers: shared hit=4 read=3
+   ->  Index Scan using idx_invoice_account_due on invoice  (cost=0.42..4761.56 rows=9847 width=63) (actual time=0.038..0.039 rows=20 loops=1)
+         Index Cond: (account_id = 1)
+         Buffers: shared hit=4 read=3
+ Planning:
+   Buffers: shared hit=169
+ Planning Time: 0.688 ms
+ Execution Time: 0.082 ms
+(9 rows)
+
