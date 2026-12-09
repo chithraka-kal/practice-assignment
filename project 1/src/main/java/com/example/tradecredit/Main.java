@@ -2,33 +2,41 @@ package com.example.tradecredit;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Scanner;
 
-/**
- * Entry point that runs sample credit applications through the evaluator.
- */
 public class Main {
 
     public static void main(String[] args) {
-        CreditEvaluator evaluator = new CreditEvaluator();
+        CreditEvaluator evaluator = new CreditEvaluator(List.of(
+                CreditRules.minimumScore(),
+                CreditRules.latePayments(),
+                CreditRules.exposureCap(),
+                CreditRules.borderline()));
 
-        List<CreditCase> cases = List.of(
-                new CreditCase("CASE-01", new Buyer("B-01", "Strong Logistics Ltd", 780,
-                        new BigDecimal("5000000"), new BigDecimal("200000"), 0)),
-                new CreditCase("CASE-02", new Buyer("B-02", "Borderline Retailers", 610,
-                        new BigDecimal("1000000"), new BigDecimal("50000"), 1)),
-                new CreditCase("CASE-03", new Buyer("B-03", "High Risk Co", 450,
-                        new BigDecimal("800000"), new BigDecimal("50000"), 4))
-        );
+        try (Scanner scanner = new Scanner(System.in)) {
+            System.out.print("Buyer ID: ");
+            String id = scanner.nextLine().trim();
 
-        for (CreditCase creditCase : cases) {
-            Decision decision = evaluator.evaluate(creditCase.getBuyer());
-            creditCase.applyDecision(decision);
+            System.out.print("Buyer Name: ");
+            String name = scanner.nextLine().trim();
 
-            System.out.println("========================================");
-            System.out.println("Case: " + creditCase.getCaseId() + " | Buyer: " + creditCase.getBuyer().getName());
-            System.out.println("Outcome: " + decision.getOutcome());
-            System.out.println("Approved Limit: " + decision.getApprovedLimit());
-            System.out.println("Reason: " + decision.getReason());
+            System.out.print("Credit Score: ");
+            int creditScore = Integer.parseInt(scanner.nextLine().trim());
+
+            System.out.print("Annual Revenue: ");
+            BigDecimal annualRevenue = new BigDecimal(scanner.nextLine().trim());
+
+            System.out.print("Requested Amount: ");
+            BigDecimal requestedAmount = new BigDecimal(scanner.nextLine().trim());
+
+            System.out.print("Late Payments: ");
+            int latePayments = Integer.parseInt(scanner.nextLine().trim());
+
+            Buyer buyer = new Buyer(id, name, creditScore, annualRevenue, requestedAmount, latePayments);
+            Decision d = evaluator.evaluate(buyer, requestedAmount);
+
+            System.out.println(buyer.getName() + " -> " + d.outcome()
+                    + " | limit " + d.approvedLimit() + " | " + d.reason());
         }
     }
 }
