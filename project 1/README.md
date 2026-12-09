@@ -1,28 +1,26 @@
 # Trade Credit Decision Engine
 
-A plain Java application that evaluates trade credit applications for business buyers using clean code, SOLID principles, and the Strategy & Factory patterns.
+A plain Java 17 application (using Lombok via `lib/lombok.jar`, no Maven/Spring Boot) that evaluates trade credit applications for business buyers using clean code, SOLID principles, and the Strategy & Factory patterns.
 
 ---
 
 ## Build, Test, and Run
 
 ### Prerequisites
-- Java 17 or higher
-- Apache Maven 3.8+
+- Java 17 or higher (`javac` and `java`)
 
 ### Commands
-- **Run all tests:**
+- **Compile:**
   ```bash
-  mvn test
+  javac -cp lib/lombok.jar -d out src/main/java/com/example/tradecredit/*.java src/test/java/com/example/tradecredit/*.java
   ```
-- **Compile and run the interactive CLI:**
+- **Run tests:**
   ```bash
-  mvn compile exec:java
+  java -cp out com.example.tradecredit.CreditEvaluatorTest
   ```
-- **Package and run directly with `java`:**
+- **Run the interactive CLI:**
   ```bash
-  mvn package
-  java -cp target/trade-credit-engine-1.0.0-SNAPSHOT.jar com.example.tradecredit.Main
+  java -cp out com.example.tradecredit.Main
   ```
 
 ---
@@ -32,7 +30,7 @@ A plain Java application that evaluates trade credit applications for business b
 ```
 com.example.tradecredit/
 ├── Main.java            # Interactive CLI reading buyer details from stdin
-├── Buyer.java           # Buyer data model (id, name, creditScore, annualRevenue, requestedAmount, latePayments)
+├── Buyer.java           # Immutable @Value model (id, name, creditScore, annualRevenue, latePayments)
 ├── Decision.java        # Immutable record (Outcome, approvedLimit, reason) with factory methods
 ├── CreditRule.java      # Strategy interface: check(Buyer, BigDecimal) -> Optional<Decision>
 ├── CreditRules.java     # Factory providing credit rule implementations
@@ -49,8 +47,8 @@ com.example.tradecredit/
   Centralizes rule creation in static factory methods (`CreditRules.minimumScore()`, `CreditRules.latePayments()`, `CreditRules.exposureCap()`, `CreditRules.borderline()`).
 - **`BigDecimal` for monetary amounts:**
   Financial calculations (`annualRevenue`, `requestedAmount`, `approvedLimit`) use `BigDecimal` to avoid floating-point rounding errors.
-- **Immutable `Decision` record:**
-  `Decision` is a Java `record` with an `Outcome` enum (`APPROVED`, `MANUAL_REVIEW`, `DECLINED`) and static factory methods (`approved`, `review`, `declined`).
+- **Immutable records (`Buyer`, `Decision`):**
+  Uses Java `record`s with compact-constructor validation (`Buyer`) and static factory methods (`Decision.approved`, `Decision.review`, `Decision.declined`).
 
 ---
 

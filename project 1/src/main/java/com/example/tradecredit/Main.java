@@ -14,25 +14,14 @@ public class Main {
                 CreditRules.borderline()));
 
         try (Scanner scanner = new Scanner(System.in)) {
-            System.out.print("Buyer ID: ");
-            String id = scanner.nextLine().trim();
+            String id = prompt(scanner, "Buyer ID: ");
+            String name = prompt(scanner, "Buyer Name: ");
+            int creditScore = Integer.parseInt(prompt(scanner, "Credit Score (300-850): "));
+            BigDecimal annualRevenue = new BigDecimal(prompt(scanner, "Annual Revenue: "));
+            BigDecimal requestedAmount = new BigDecimal(prompt(scanner, "Requested Amount: "));
+            int latePayments = Integer.parseInt(prompt(scanner, "Late Payments (0+): "));
 
-            System.out.print("Buyer Name: ");
-            String name = scanner.nextLine().trim();
-
-            System.out.print("Credit Score (300-850): ");
-            int creditScore = Integer.parseInt(scanner.nextLine().trim());
-
-            System.out.print("Annual Revenue: ");
-            BigDecimal annualRevenue = new BigDecimal(scanner.nextLine().trim());
-
-            System.out.print("Requested Amount: ");
-            BigDecimal requestedAmount = new BigDecimal(scanner.nextLine().trim());
-
-            System.out.print("Late Payments (0+): ");
-            int latePayments = Integer.parseInt(scanner.nextLine().trim());
-
-            Buyer buyer = new Buyer(id, name, creditScore, annualRevenue, requestedAmount, latePayments);
+            Buyer buyer = new Buyer(id, name, creditScore, annualRevenue, latePayments);
             Decision d = evaluator.evaluate(buyer, requestedAmount);
 
             System.out.println(buyer.getName() + " -> " + d.outcome()
@@ -40,5 +29,10 @@ public class Main {
         } catch (IllegalArgumentException e) {
             System.err.println("Invalid input: " + e.getMessage());
         }
+    }
+
+    private static String prompt(Scanner scanner, String label) {
+        System.out.print(label);
+        return scanner.nextLine().trim();
     }
 }

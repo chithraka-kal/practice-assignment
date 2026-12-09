@@ -1,16 +1,18 @@
 package com.example.tradecredit;
 
+import lombok.AccessLevel;
+import lombok.NoArgsConstructor;
+
 import java.math.BigDecimal;
 import java.util.Optional;
 
+@NoArgsConstructor(access = AccessLevel.PRIVATE)
 public final class CreditRules {
 
     private static final int MIN_SCORE = 500;
     private static final int MAX_LATE_PAYMENTS = 3;
     private static final int BORDERLINE_SCORE = 650;
     private static final BigDecimal EXPOSURE_CAP = new BigDecimal("0.10");
-
-    private CreditRules() {}
 
     public static CreditRule minimumScore() {
         return (buyer, requested) -> buyer.getCreditScore() < MIN_SCORE
